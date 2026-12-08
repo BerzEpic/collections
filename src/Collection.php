@@ -45,6 +45,7 @@ class Collection implements CollectionContract, ArrayAccess, Countable, Iterator
      *
      * @return void
      */
+    #[\ReturnTypeWillChange]
     public function getIterator()
     {
         return new ArrayIterator($this->items);
@@ -116,6 +117,7 @@ class Collection implements CollectionContract, ArrayAccess, Countable, Iterator
     /**
      * Return the number of items in the collection.
      */
+    #[\ReturnTypeWillChange]
     public function count()
     {
         return count($this->items);
@@ -217,6 +219,7 @@ class Collection implements CollectionContract, ArrayAccess, Countable, Iterator
      *
      * @return bool
      */
+    #[\ReturnTypeWillChange]
     public function offsetExists($offset)
     {
         return array_key_exists($offset, $this->items);
@@ -229,6 +232,7 @@ class Collection implements CollectionContract, ArrayAccess, Countable, Iterator
      *
      * @return mixed
      */
+    #[\ReturnTypeWillChange]
     public function offsetGet($offset)
     {
         return $this->items[$offset];
@@ -242,6 +246,7 @@ class Collection implements CollectionContract, ArrayAccess, Countable, Iterator
      *
      * @return void
      */
+    #[\ReturnTypeWillChange]
     public function offsetSet($offset, $value)
     {
         if ($offset === null) {
@@ -258,6 +263,7 @@ class Collection implements CollectionContract, ArrayAccess, Countable, Iterator
      *
      * @return void
      */
+    #[\ReturnTypeWillChange]
     public function offsetUnset($offset)
     {
         unset($this->items[$offset]);
@@ -304,7 +310,7 @@ class Collection implements CollectionContract, ArrayAccess, Countable, Iterator
      *
      * @return static
      */
-    public function sort(callable $callback = null)
+    public function sort(?callable $callback = null)
     {
         $items = $this->items;
 
@@ -323,7 +329,7 @@ class Collection implements CollectionContract, ArrayAccess, Countable, Iterator
      *
      * @return static
      */
-    public function sortByKey(callable $callback = null)
+    public function sortByKey(?callable $callback = null)
     {
         $items = $this->items;
 
